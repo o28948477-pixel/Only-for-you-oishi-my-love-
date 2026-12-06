@@ -1,0 +1,33 @@
+ONLY FOR YOU ❤️  —  Made by MD Imran Hussain
+
+== GitHub-এ লাইভ করার নিয়ম ==
+১. এই ZIP ফাইলটা আগে Extract করো (ফোনের Files অ্যাপে ZIP চেপে "Extract")।
+   (সরাসরি ZIP আপলোড করলে সাইট চলবে না, GitHub ZIP খুলে দেয় না)
+২. GitHub-এ নতুন Repository বানাও, নাম দাও only-for-you, Public রাখো।
+৩. "Add file" → "Upload files" চেপে Extract করা সব ফাইল দাও:
+   index.html, data.js (আর ছবি থাকলে ছবিগুলো)। তারপর Commit changes।
+৪. Settings → Pages → Source: "Deploy from a branch" → Branch: main, Folder: /(root) → Save।
+৫. ১-২ মিনিট পর তোমার লিংক হবে:
+   https://তোমার-ইউজারনেম.github.io/only-for-you/
+
+== Termux দিয়ে করতে চাইলে ==
+pkg install git unzip -y
+termux-setup-storage
+cd ~/storage/downloads
+unzip only-for-you-website.zip -d only-for-you
+cd only-for-you
+git init
+git add .
+git commit -m "first"
+git branch -M main
+git remote add origin https://github.com/তোমার-ইউজারনেম/only-for-you.git
+git push -u origin main
+(তারপর ৪ নম্বর ধাপে Pages চালু করো)
+
+== পরে ছবি/লেখা বদলাতে ==
+শুধু data.js খোলো আর "..." এর ভেতরের লেখা বদলাও। index.html ছুঁয়ো না।
+ছবি ফোনের ব্রাউজার থেকে আপলোড করলে ছবিগুলো মূল ফোল্ডারে যায়, তাই
+তখন data.js-এ img: "1.jpg" লেখো (photos/ ছাড়া)।
+
+== আপলোডের আগে অবশ্যই ==
+data.js-এ passcode আর adminPin বদলাও।

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="MD Imran Hussain">
+<title>ONLY FOR YOU ❤️</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Dancing+Script:wght@600&display=swap">
+<style>
+:root{--pink:#ff2d78;--rose:#ff7eb0;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--dim:rgba(235,235,245,.64);
+--ui:"Inter","Hind Siliguri",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,Roboto,"Noto Sans Bengali",sans-serif;
+--script:"Dancing Script","Brush Script MT",cursive;--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:var(--ui);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.pill{background:var(--pink);color:#fff;font-weight:600;padding:14px 30px;border-radius:16px;box-shadow:0 8px 28px rgba(255,45,120,.35);transition:transform .3s var(--spring),opacity .15s}
+.pill:active{transform:scale(.93);opacity:.85}.pill.w{background:#fff;color:#c2185b}.pill.gh{background:rgba(255,255,255,.14);box-shadow:none}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes up{from{transform:translateY(26px);opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+.wall{position:fixed;inset:0;z-index:0;background:#05020a;overflow:hidden}
+.wall i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.8}
+.wall i:nth-child(1){width:340px;height:340px;background:#ff2d78;left:-90px;top:-60px;animation:f1 14s ease-in-out infinite alternate}
+.wall i:nth-child(2){width:300px;height:300px;background:#7a0b3d;right:-100px;top:34%;animation:f1 18s ease-in-out infinite alternate-reverse}
+.wall i:nth-child(3){width:280px;height:280px;background:#c2185b;left:10%;bottom:-100px;animation:f1 16s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(50px,70px) scale(1.15)}}
+#hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .6s}
+body.locked #hearts{opacity:0}
+.hf{position:absolute;bottom:-30px;animation:rise linear forwards}
+@keyframes rise{10%{opacity:.7}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* Watermark (সবসময় দেখা যাবে) */
+#wm{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:600;font-size:11px;font-weight:500;letter-spacing:.04em;color:#fff;opacity:.55;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8);user-select:none}
+#island{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:104px;min-height:34px;padding:8px 16px;background:#000;border-radius:20px;z-index:500;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;font-size:.85rem;font-weight:500;overflow:hidden;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.5);transition:width .55s var(--spring),opacity .25s;pointer-events:none}
+#island.on{opacity:1;width:min(260px,86vw)}
+
+/* Cover */
+#cover{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#ff6aa3 0%,#c2185b 40%,#14050c 88%);transition:transform .9s var(--ease)}
+#cover.gone{transform:translateY(-100%);pointer-events:none}
+#cover>*{position:relative;z-index:1}
+#cover>.sp{position:absolute;z-index:0;animation:tw 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.avw{position:relative;animation:pop .9s var(--spring) backwards}.avw::after{content:'🎀';position:absolute;top:-10px;right:-6px;font-size:2.6rem;transform:rotate(18deg)}
+.av{width:170px;height:170px;border-radius:50%;border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:6rem;background:rgba(255,255,255,.2);box-shadow:0 0 0 12px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.45);animation:bob 3s ease-in-out .9s infinite;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.cname{font-family:var(--script);font-weight:600;font-size:3.9rem;line-height:1.15;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.35);animation:up .8s var(--ease) .35s backwards}
+.ctag{opacity:.92;margin:6px 0 34px;max-width:280px;animation:up .8s var(--ease) .5s backwards}
+#open{animation:up .8s var(--ease) .7s backwards,pulse 2.2s 1.6s infinite}
+
+/* Lock: frosted */
+#lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 56px) 20px calc(env(safe-area-inset-bottom,0px) + 36px);background:rgba(14,4,10,.58);-webkit-backdrop-filter:blur(60px) saturate(180%);backdrop-filter:blur(60px) saturate(180%);transition:transform .8s var(--ease),opacity .8s}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lock{background:#0b0509}}
+#lock.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+#lk{font-size:1.5rem;margin-bottom:4px}#lk.jig{animation:pop .4s var(--spring)}
+#ldate{font-size:1.1rem;font-weight:500;opacity:.85}
+#ltime{font-size:5rem;font-weight:300;letter-spacing:-3px;line-height:1.05}
+.brand{font-family:var(--script);font-weight:600;font-size:2.1rem;color:var(--rose);margin:8px 0 2px;text-shadow:0 0 28px rgba(255,45,120,.7)}
+#lmsg{min-height:24px;color:var(--dim);font-size:.95rem;margin-bottom:14px;text-align:center}
+.dots{display:flex;gap:18px;margin-bottom:30px}.dots.shake{animation:shake .45s}
+.dots b{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;transition:background .12s,transform .3s var(--spring)}.dots b.f{background:#fff;transform:scale(1.2)}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;margin:auto 0}
+.pad button{width:76px;height:76px;border-radius:50%;font-size:2rem;font-weight:300;background:rgba(255,255,255,.14);transition:background .25s,transform .25s var(--spring)}
+.pad button:active{background:rgba(255,255,255,.42);transform:scale(.9);transition-duration:.05s}.pad .e{background:none;pointer-events:none}.pad .del{background:none;font-size:1.4rem}
+#hintb{color:var(--dim);font-size:.95rem;padding:8px 14px}
+
+/* Site */
+#site{position:relative;z-index:2;transition:opacity .9s}
+body.locked #site{opacity:0;height:100vh;overflow:hidden;pointer-events:none}
+body.locked #nav,body.locked #fab{display:none}
+.rv{opacity:0;transform:translateY(46px) scale(.96);filter:blur(10px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--spring) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px 90px;position:relative}
+.hin{transform:translateY(calc(var(--sy,0)*-.14px));opacity:calc(1 - var(--sy,0)/620)}
+body:not(.locked) .hin>*{animation:up .9s var(--ease) calc(var(--i,0)*.13s + .35s) backwards}
+.hello{font-size:.95rem;color:var(--dim);margin-bottom:16px}
+.hero .av{width:150px;height:150px;font-size:5rem;margin:0 auto 22px;animation:bob 3.4s ease-in-out infinite}
+.title{font-family:var(--script);font-weight:600;font-size:clamp(3rem,15vw,5rem);line-height:1.15;color:var(--pink);filter:drop-shadow(0 0 22px rgba(255,45,120,.6));user-select:none;display:inline-block}
+.hero .cap{font-size:1.7rem}
+.scue{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--dim);animation:bob 2s ease-in-out infinite;text-align:center}
+section{position:relative;padding:92px 22px 20px;max-width:640px;margin:0 auto;text-align:center;scroll-margin-top:40px}
+.badge{width:62px;height:62px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.g1{background:linear-gradient(160deg,#ff6fa5,#e0145f)}.g2{background:linear-gradient(160deg,#b44bff,#5b1fa8)}.g3{background:linear-gradient(160deg,#ff5e5e,#b3122f)}.g4{background:linear-gradient(160deg,#ff9ec4,#d6336c)}.g5{background:linear-gradient(160deg,#5ac8fa,#1c6fb5)}.g6{background:linear-gradient(160deg,#ffb340,#e0661a)}
+h2{font-size:2.3rem;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.cap{font-family:var(--script);font-weight:600;font-size:1.55rem;color:var(--rose);margin:10px auto 6px;max-width:420px;line-height:1.3;text-shadow:0 0 24px rgba(255,45,120,.4)}
+.sub{color:var(--dim);margin:0 auto 26px;max-width:420px}
+
+.marq{overflow:hidden;white-space:nowrap;padding:16px 0;margin:10px 0;border-block:1px solid var(--line);background:rgba(255,255,255,.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mt{display:inline-block;animation:mq 38s linear infinite;font-family:var(--script);font-weight:600;font-size:1.4rem;color:var(--blush,#ffd6e6)}
+.mt span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+#nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translate(-50%,-110px);z-index:40;max-width:min(94vw,560px);display:flex;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none;border-radius:999px;transition:transform .8s var(--spring)}
+#nav::-webkit-scrollbar{display:none}#nav.show{transform:translate(-50%,0)}
+#nav a{white-space:nowrap;padding:8px 14px;border-radius:999px;color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;transition:background .35s,color .35s}
+#nav a.on{background:var(--pink);color:#fff}
+#fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:45;width:54px;height:54px;border-radius:50%;font-size:1.5rem;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--spring)}
+#fab:active{transform:scale(.88)}#fab.spin span{display:inline-block;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.env{padding:34px 16px;text-align:center;cursor:pointer;transition:transform .3s var(--spring)}.env:active{transform:scale(.96)}.env .s{font-size:3.4rem;animation:beat 1.4s infinite}
+.paper{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.2s var(--ease),opacity .7s;margin-top:16px;background:#fbeff3;color:#3a1024;border-radius:20px;text-align:left}
+.paper.open{max-height:2400px;opacity:1}.paper .in{padding:26px 24px}.paper p{margin-bottom:12px}
+.paper.open p{animation:up .8s var(--ease) calc(var(--i,0)*.35s + .4s) backwards}
+.paper .sg{font-family:var(--script);font-weight:600;font-size:1.9rem;color:#c2185b;text-align:right;margin:0}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding-top:8px}
+.pw:nth-child(even){margin-top:14px}
+.pol{display:block;width:100%;background:#fff;color:#3a1024;padding:9px 9px 12px;border-radius:5px;box-shadow:0 12px 28px rgba(0,0,0,.55);position:relative;text-align:center;transition:transform .4s var(--spring);transform:rotate(-2.5deg)}
+.pw:nth-child(even) .pol{transform:rotate(2.5deg)}
+.pol:active{transform:rotate(0) scale(.95)!important}
+.pol::before{content:'';position:absolute;top:-10px;left:50%;width:54px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,126,176,.7)}
+.pol .ph{width:100%;aspect-ratio:1;background:linear-gradient(160deg,#ffd1e3,#ff8fb8) center/cover;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+.pol b{display:block;font-family:var(--script);font-weight:600;font-size:1.3rem;color:#c2185b;margin-top:8px;line-height:1.15}
+.pol span{display:block;font-size:.72rem;color:#7a4a60}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,3,8,.78);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px;overflow-y:auto}#lb.on{display:flex}
+.lbc{width:min(360px,100%);background:#fff;color:#3a1024;border-radius:24px;padding:14px 14px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .55s var(--spring)}
+#lbt{font-family:var(--script);font-weight:600;font-size:2rem;color:#c2185b;margin-top:14px;line-height:1.15}
+#lbd{font-size:.8rem;color:#7a4a60;margin-bottom:10px}
+#lbmsg{font-size:1.02rem;line-height:1.75;padding:0 6px}
+.lbh{margin-top:12px;letter-spacing:.4em;font-size:.8rem}
+#lbimg{width:100%;aspect-ratio:1;border-radius:16px;background:linear-gradient(160deg,#ffd1e3,#ff8fb8) center/cover;display:flex;align-items:center;justify-content:center;font-size:6rem}
+
+.qbox{padding:34px 18px;min-height:240px;position:relative;overflow:hidden}
+.q{font-size:1.6rem;font-weight:700;margin-bottom:28px;letter-spacing:-.5px}.btns{display:flex;gap:16px;justify-content:center;height:56px}
+#no{background:rgba(255,255,255,.14);box-shadow:none;transition:left .35s var(--spring),top .35s var(--spring),transform .25s}#yesmsg{display:none}#yesmsg.on{display:block;animation:pop .6s var(--spring)}
+#garden{position:relative;height:320px;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(#0e0509,#240b17 68%,#17301e 68%,#0c1a10);cursor:pointer}
+.rose{position:absolute;transform:translate(-50%,-100%) scale(0);animation:grow .8s var(--spring) forwards;filter:drop-shadow(0 0 8px rgba(255,45,120,.6));pointer-events:none}
+@keyframes grow{to{transform:translate(-50%,-100%) scale(1)}}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;color:var(--dim)}.row .pill{padding:11px 24px}
+.disc{width:190px;height:190px;border-radius:50%;margin:10px auto 30px;background:conic-gradient(#1a0a12,#6b0f35,#1a0a12,#ff2d78,#1a0a12);border:8px solid #12060b;display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 0 60px rgba(255,45,120,.4)}
+.disc.spin{animation:spin 6s linear infinite}
+#gift{font-size:7rem;display:inline-block;animation:wob 2s infinite;user-select:none;margin-top:10px}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+#gift.open{animation:none;transform:scale(1.2);transition:transform .6s var(--spring)}
+#gm{max-height:0;overflow:hidden;opacity:0;transition:all .9s var(--ease);margin-top:20px}#gm.show{max-height:400px;opacity:1}
+#gm .gt{font-family:var(--script);font-weight:600;font-size:2.4rem;color:var(--rose);line-height:1.2}
+.conf{position:fixed;z-index:300;pointer-events:none;animation:burst 1.8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.cd{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cd div{padding:26px 6px}
+.cd b{display:block;font-size:3rem;font-weight:700;color:var(--pink);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-1px}.cd span{color:var(--dim);font-size:.85rem}
+.tg{padding:22px;margin-top:12px}.tg b{font-size:2.6rem;font-weight:700;letter-spacing:-1px}.tg span{color:var(--dim)}
+#cdnote{margin-top:22px;color:var(--dim)}
+
+footer{padding:90px 22px 120px;text-align:center}
+.fcap{font-family:var(--script);font-weight:600;font-size:2.2rem;color:var(--rose);line-height:1.25;text-shadow:0 0 30px rgba(255,45,120,.5)}
+.sig{display:inline-block;margin:22px 0 8px;padding:12px 22px;font-size:.95rem}
+.sig b{font-weight:600;color:var(--rose)}
+.ftools{display:flex;gap:10px;justify-content:center;margin-top:14px}.ftools button{color:var(--dim);font-size:.85rem;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.07)}
+
+/* Edit sheet */
+#sbg{position:fixed;inset:0;z-index:355;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .5s}#sbg.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;top:7%;z-index:360;background:#150a10;border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .7s var(--ease);overflow-y:auto;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+#sheet.on{transform:none}
+.sh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:rgba(21,10,16,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);font-weight:600}
+.sh button{color:var(--pink);font-weight:600}
+.sb{padding:18px 20px 70px;max-width:560px;margin:0 auto}
+.grp{padding:16px;margin-bottom:16px}.grp h3{font-size:1rem;color:var(--rose);margin-bottom:10px}
+.grp label{display:block;font-size:.8rem;color:var(--dim)}
+.in{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:#fff;padding:11px 12px;font:inherit;margin:4px 0 12px}
+textarea.in{min-height:150px;resize:vertical}
+.mrow{display:grid;grid-template-columns:56px 1fr 44px;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.th{width:56px;height:56px;border-radius:10px;background:#3a1428 center/cover;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.mrow .in{margin:0 0 6px;padding:8px 10px}.mrow button.sm{background:rgba(255,255,255,.14);border-radius:10px;height:40px;width:44px;margin-bottom:6px}
+#adm{position:fixed;inset:0;z-index:380;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}#adm.on{display:flex}
+#adm .glass{padding:24px;width:min(320px,100%);text-align:center;background:#1a0a12;animation:pop .45s var(--spring)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:450;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#ff2d78,#ffd6e6);box-shadow:0 0 12px rgba(255,45,120,.8)}
+.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.25)}
+.shim{background:linear-gradient(90deg,#ff2d78,#ffc2dc,#ff2d78);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.badge{position:relative}.badge::after{content:'';position:absolute;inset:-6px;border-radius:24px;border:1.5px solid rgba(255,126,176,.55);animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.4);opacity:0}}
+section+section::before{content:'♥  ♥  ♥';display:block;font-size:.8rem;letter-spacing:.5em;color:rgba(255,126,176,.5);margin-bottom:26px}
+.ymsg{line-height:1.8;color:#ffe3ee;max-width:420px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script src="data.js"></script>
+</head>
+<body class="locked">
+<div class="wall"><i></i><i></i><i></i></div>
+<div id="hearts"></div>
+<div id="prog"></div>
+<div id="island"></div>
+<div id="wm">© MD Imran Hussain</div>
+
+<div id="cover">
+  <div class="avw"><div class="av" id="avatar">🧸</div></div>
+  <div class="cname" id="cname">Oishi</div>
+  <div class="ctag">তোমার জন্য একটা ছোট্ট সারপ্রাইজ আছে 💝</div>
+  <button class="pill w" id="open">Open 💝</button>
+</div>
+
+<div id="lock">
+  <div id="lk">🔒</div>
+  <div id="ldate"></div><div id="ltime"></div>
+  <div class="brand">ONLY FOR YOU ❤️</div>
+  <div id="lmsg">Enter Passcode</div>
+  <div class="dots" id="dots"><b></b><b></b><b></b><b></b></div>
+  <div class="pad" id="pad"></div>
+  <button id="hintb">Hint 💡</button>
+</div>
+
+<nav id="nav" class="glass">
+  <a href="#letter">💌 Letter</a><a href="#gallery">📸 Memories</a><a href="#love">💘 Love</a><a href="#roses">🌹 Roses</a><a href="#music">🎶 Music</a><a href="#gift">🎁 Gift</a><a href="#countdown">⏳ Countdown</a>
+</nav>
+<button id="fab" class="glass" aria-label="Play music"><span>🎵</span></button>
+
+<main id="site">
+  <header class="hero" id="top">
+    <div class="hin">
+      <div class="hello" id="hello" style="--i:0"></div>
+      <div class="av" id="avatar2" style="--i:1">🧸</div>
+      <h1 class="title" id="ttl" style="--i:2"><span class="shim">ONLY FOR YOU</span> ❤️</h1>
+      <p class="cap" data-cap="hero" style="--i:3"></p>
+    </div>
+    <div class="scue">scroll<br>⌄</div>
+  </header>
+
+  <div class="marq"><div class="mt" id="mt"></div></div>
+
+  <section id="letter">
+    <div class="badge g1 rv">💌</div><h2 class="rv">Love Letter</h2><p class="cap rv" data-cap="letter"></p><p class="sub rv">খামটা ছুঁয়ে খোলো</p>
+    <div class="env glass rv" id="env"><div class="s">💌</div><div>Tap to open</div></div>
+    <div class="paper" id="paper"><div class="in" id="ptxt"></div></div>
+  </section>
+
+  <section id="gallery">
+    <div class="badge g2 rv">📸</div><h2 class="rv">Memory Gallery</h2><p class="cap rv" data-cap="gallery"></p><p class="sub rv">আমাদের সুন্দর মুহূর্তগুলো, ছুঁয়ে বড় করে দেখো</p>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section id="love">
+    <div class="badge g3 rv">💘</div><h2 class="rv">Do You Love Me?</h2><p class="cap rv" data-cap="love"></p><p class="sub rv">সত্যি করে বলো…</p>
+    <div class="qbox glass rv" id="qbox"><div id="ask"><div class="q" id="qt"></div><div class="btns"><button class="pill" id="yes">Yes ❤️</button><button class="pill" id="no">No 💔</button></div></div>
+    <div id="yesmsg"><div class="q">I knew it! 🥰</div><p class="ymsg" id="ytxt"></p></div></div>
+  </section>
+
+  <section id="roses">
+    <div class="badge g4 rv">🌹</div><h2 class="rv">Virtual Rose Garden</h2><p class="cap rv" data-cap="roses"></p><p class="sub rv">যেখানে ইচ্ছা ছুঁয়ে গোলাপ লাগাও</p>
+    <div id="garden" class="rv"></div>
+    <div class="row"><span id="cnt">0 roses</span><button class="pill" id="clr">Clear</button></div>
+  </section>
+
+  <section id="music">
+    <div class="badge g5 rv">🎶</div><h2 class="rv">Love Music</h2><p class="cap rv" data-cap="music"></p><p class="sub rv">চোখ বন্ধ করে শোনো</p>
+    <div class="disc rv" id="disc">🎵</div>
+    <button class="pill rv" id="play">▶ Play</button><audio id="aud" src="music.mp3" loop preload="none"></audio>
+  </section>
+
+  <section id="gift">
+    <div class="badge g6 rv">🎁</div><h2 class="rv">Surprise Gift</h2><p class="cap rv" data-cap="gift"></p><p class="sub rv">উপহারটা ছুঁয়ে খোলো</p>
+    <div id="giftbox" class="rv" role="button" tabindex="0" style="font-size:7rem;display:block;cursor:pointer;user-select:none"><span id="gi">🎁</span></div>
+    <div id="gm"><div class="gt" id="gmt"></div><p class="sub" id="gnote" style="margin-top:10px"></p></div>
+  </section>
+
+  <section id="countdown">
+    <div class="badge g1 rv">⏳</div><h2 class="rv">Anniversary Countdown</h2><p class="cap rv" data-cap="countdown"></p><p class="sub rv">আমাদের বিশেষ দিনের অপেক্ষা</p>
+    <div class="cd"><div class="glass rv"><b id="d">0</b><span>Days</span></div><div class="glass rv" style="--d:.1s"><b id="h">0</b><span>Hours</span></div>
+    <div class="glass rv" style="--d:.2s"><b id="m">0</b><span>Minutes</span></div><div class="glass rv" style="--d:.3s"><b id="s">0</b><span>Seconds</span></div></div>
+    <div class="tg glass rv" id="tw">💞 <b id="td">0</b> <span>days of loving each other</span></div>
+    <p id="cdnote" class="rv"></p>
+  </section>
+
+  <footer>
+    <div class="fcap rv" data-cap="footer"></div>
+    <div class="sig glass rv">Made with ❤️ by <b>MD Imran Hussain</b></div>
+    <div class="ftools rv"><button id="relock">🔒 Lock</button><button id="editb">⚙︎ Edit</button></div>
+  </footer>
+</main>
+
+<div id="lb"><div class="lbc"><div id="lbimg"></div><div id="lbt"></div><div id="lbd"></div><div id="lbmsg"></div><div class="lbh">💗 💗 💗</div></div><button class="pill" id="lbx">Close</button></div>
+<div id="adm"><div class="glass"><div class="q" style="font-size:1.2rem;margin-bottom:12px">Admin PIN</div>
+  <input class="in" id="apin" type="password" inputmode="numeric" placeholder="••••" style="text-align:center">
+  <div class="row" style="margin:0"><button class="pill gh" id="acx">Cancel</button><button class="pill" id="aok">Open</button></div></div></div>
+<div id="sbg"></div>
+<div id="sheet"><div class="sh"><button id="shx">Close</button><span>Edit Mode ✏️</span><button id="sv">Save</button></div>
+  <div class="sb"><p class="sub" style="text-align:center">এখানকার পরিবর্তন শুধু এই ফোনের ব্রাউজারে সেভ হয়।</p><div id="ef"></div><button class="pill gh" id="rs" style="width:100%">Reset to data.js</button></div></div>
+
+<script>
+/* কনটেন্ট থাকে data.js-এ। data.js নষ্ট হলেও সাইট চলবে। */
+const BASE = window.CONFIG || {name:"Oishi",from:"",avatar:"",passcode:"1234",adminPin:"0000",hint:"",anniversary:"2027-02-14",since:"",question:"Do you love me? 🥺",gift:"Happy Always 💖",letter:["❤️"],memories:[]};
+const DEFCAP={hero:"Every heartbeat of mine whispers your name.",letter:"Words my heart was too shy to say out loud.",gallery:"Tiny moments that became my whole world.",love:"Say yes, and I'll spend forever making you smile.",roses:"A rose for every reason I love you.",music:"Our song, playing softly in my heart.",gift:"The sweetest gift life ever gave me is you.",countdown:"Counting every second until our special day.",footer:"Forever yours, in every lifetime."};
+const DEFQ=["You are my today and all of my tomorrows ❤️","Home is wherever you are 🏡","Loving you is the best thing I have ever done 💖"];
+const DEFMSG=["তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার জীবনের সবচেয়ে দামি স্মৃতি। তুমি পাশে থাকলে পুরো পৃথিবীটা সুন্দর লাগে। ❤️","হাজারটা ভিড়ের মাঝেও আমার চোখ শুধু তোমাকেই খোঁজে। তুমি আমার প্রশান্তি, আমার সবকিছু। 💞","তোমার একটা হাসিতেই আমার সব ক্লান্তি মিলিয়ে যায়। সেই হাসিটা আমি সারাজীবন বাঁচিয়ে রাখব। 🌹","কথা দিচ্ছি, প্রতিটা সকাল আর প্রতিটা রাত আমি তোমারই থাকব। তুমি আমার চিরকালের ভালোবাসা। 💖"];
+const DEFYES="তুমি 'হ্যাঁ' বলেছ, আর আমার পুরো পৃথিবীটা আলোয় ভরে গেছে। তোমাকে পেয়ে আমি সবচেয়ে ভাগ্যবান মানুষ। কথা দিচ্ছি, সুখে-দুঃখে প্রতিটা দিন তোমার হাত ধরে থাকব। আমার হৃদয়ের প্রতিটা স্পন্দন শুধু তোমার জন্য। ❤️";
+const DEFGIFT="জীবনের সব উপহারের মধ্যে তুমিই আমার সবচেয়ে সুন্দর উপহার। তোমার হাসিতে আমার সকাল শুরু হোক, আর তোমার স্বপ্ন নিয়েই আমার রাত শেষ হোক। ভালোবাসি, আমার {n}। 💖";
+const NOMSG=["উঁহু, ভুল বাটন! 😜","গোলাপি বাটনটা চাপো 💗","আমার মন বলছে Yes 🥰","ভালো চেষ্টা! 😘","এত সহজে না বলা যায় না 😌"];
+const ROSEMSG=["এই গোলাপটা শুধু তোমার জন্য 🌹","তুমি আমার বাগানের সবচেয়ে সুন্দর ফুল 💗","প্রতিটা গোলাপে লুকানো আমার ভালোবাসা ❤️"];
+let ni=0,lastNo=0;
+let DATA; const KEY='ofy_edit_v1';
+function load(){ try{ DATA=Object.assign({},BASE,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){ DATA=Object.assign({},BASE); } }
+load();
+const $=id=>document.getElementById(id), HS=['❤️','💖','💗','🌹','💕'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){ const o=$('island'); o.textContent=t; o.classList.add('on'); clearTimeout(o._t); o._t=setTimeout(()=>o.classList.remove('on'),2300); }
+function bg(el,u){ el.style.backgroundImage=u?'url("'+u.replace(/"/g,'%22')+'")':''; }
+function setAv(el){ el.textContent='🧸'; if(DATA.avatar){ const im=new Image(); im.alt=''; im.onload=()=>{el.textContent='';el.appendChild(im);}; im.src=DATA.avatar; } }
+
+/* Watermark: মুছে গেলে নিজে থেকে ফিরে আসবে */
+function wm(){ if(!$('wm')){ const w=document.createElement('div'); w.id='wm'; w.textContent='© MD Imran Hussain'; document.body.appendChild(w); } }
+setInterval(wm,3000);
+
+/* ---- Render ---- */
+function render(){
+  const cap=Object.assign({},DEFCAP,DATA.captions||{});
+  document.querySelectorAll('[data-cap]').forEach(el=>el.textContent=cap[el.dataset.cap]||'');
+  const qs=(DATA.quotes&&DATA.quotes.length?DATA.quotes:DEFQ), line=qs.map(q=>'<span>'+esc(q)+'</span>').join('');
+  $('mt').innerHTML=line+line;
+  $('cname').textContent=DATA.name; setAv($('avatar')); setAv($('avatar2'));
+  $('qt').textContent=DATA.question; $('gmt').textContent=DATA.gift; $('ytxt').textContent=DATA.yesMsg||DEFYES; $('gnote').textContent=(DATA.giftNote||DEFGIFT).replace('{n}',DATA.name);
+  $('ptxt').innerHTML=DATA.letter.map((p,i)=>'<p style="--i:'+i+'">'+esc(p)+'</p>').join('')+'<p class="sg" style="--i:'+DATA.letter.length+'">'+esc(DATA.from)+'</p>';
+  const g=$('gal'); g.innerHTML='';
+  DATA.memories.forEach((m,i)=>{
+    const w=document.createElement('div'); w.className='pw rv'; w.style.setProperty('--d',(i%3*.12)+'s');
+    const c=document.createElement('button'); c.className='pol';
+    c.innerHTML='<div class="ph">'+(m.img?'':esc(m.e||'💖'))+'</div><b>'+esc(m.t)+'</b><span>'+esc(m.d)+'</span>';
+    if(m.img) bg(c.firstChild,m.img);
+    c.onclick=()=>{ const l=$('lbimg'); bg(l,m.img); l.textContent=m.img?'':(m.e||'💖'); $('lbt').textContent=m.t; $('lbd').textContent=m.d; $('lbmsg').textContent=m.msg||DEFMSG[i%DEFMSG.length]; $('lb').classList.add('on'); burst(innerWidth/2,innerHeight/2,16); };
+    w.appendChild(c); g.appendChild(w);
+  });
+  clock(); cd(); watch();
+}
+function clock(){
+  const n=new Date(), h=n.getHours();
+  $('ltime').textContent=(h%12||12)+':'+String(n.getMinutes()).padStart(2,'0');
+  $('ldate').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+DATA.name;
+}
+setInterval(clock,10000);
+
+/* ---- Scroll animations (iOS-style reveal, parallax, scrollspy) ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); if(e.target.id==='garden') seedRoses(); } }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+function watch(){ document.querySelectorAll('.rv:not(.in)').forEach(el=>{ if(!el.dataset.w){ el.dataset.w=1; io.observe(el); } }); }
+document.querySelectorAll('section').forEach(s=>s.querySelectorAll('.rv').forEach((el,i)=>{ if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',Math.min(i,4)*.1+'s'); }));
+const links=[...document.querySelectorAll('#nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); const a=links.find(x=>x.classList.contains('on')), n=$('nav'); if(a)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'}); } }),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>spy.observe(s));
+let tick2=false;
+addEventListener('scroll',()=>{ if(tick2)return; tick2=true; requestAnimationFrame(()=>{ const y=scrollY; const dh=document.documentElement.scrollHeight-innerHeight; document.documentElement.style.setProperty('--sy',y); document.documentElement.style.setProperty('--p',dh>0?Math.min(1,y/dh):0); $('nav').classList.toggle('show',y>innerHeight*.55); tick2=false; }); },{passive:true});
+
+/* ---- Cover ---- */
+for(let i=0;i<16;i++){ const s=document.createElement('span'); s.className='sp'; s.textContent=i%3?'✨':'💗'; s.style.cssText+='left:'+Math.random()*94+'%;top:'+Math.random()*94+'%;font-size:'+(12+Math.random()*16)+'px;animation-delay:'+Math.random()*2.6+'s'; $('cover').appendChild(s); }
+$('open').onclick=()=>$('cover').classList.add('gone');
+
+/* ---- Lock ---- */
+let code='';
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{ const b=document.createElement('button'); b.textContent=k; if(k==='')b.className='e'; if(k==='⌫')b.className='del'; b.onclick=()=>key(k); $('pad').appendChild(b); });
+function paint(){ [...$('dots').children].forEach((d,i)=>d.classList.toggle('f',i<code.length)); }
+function key(k){ if(k==='⌫'){code=code.slice(0,-1);return paint();} if(code.length>=4)return; code+=k; paint(); if(code.length===4)setTimeout(check,170); }
+function check(){
+  if(code===String(DATA.passcode)){
+    $('lk').textContent='🔓'; $('lk').classList.add('jig'); toast('Unlocked ❤️');
+    setTimeout(()=>{ $('lock').classList.add('gone'); document.body.classList.remove('locked'); scrollTo(0,0); code=''; paint(); $('lmsg').textContent='Enter Passcode'; },380);
+  } else {
+    $('lmsg').textContent='ভুল পাসকোড, আবার চেষ্টা করো'; $('dots').classList.add('shake'); if(navigator.vibrate)navigator.vibrate(200);
+    setTimeout(()=>{ $('dots').classList.remove('shake'); code=''; paint(); },480);
+  }
+}
+$('hintb').onclick=()=>{ $('lmsg').textContent='💡 '+DATA.hint; };
+addEventListener('keydown',e=>{ if($('lock').classList.contains('gone'))return; if(/^[0-9]$/.test(e.key))key(e.key); else if(e.key==='Backspace')key('⌫'); });
+$('relock').onclick=()=>{ document.body.classList.add('locked'); $('lk').textContent='🔒'; $('lk').classList.remove('jig'); $('lock').classList.remove('gone'); };
+
+/* ---- Hearts ---- */
+setInterval(()=>{ if(document.hidden||document.body.classList.contains('locked'))return; const s=document.createElement('span'); s.className='hf'; s.textContent=HS[Math.random()*5|0]; s.style.left=Math.random()*100+'%'; s.style.fontSize=(12+Math.random()*16)+'px'; s.style.animationDuration=(8+Math.random()*7)+'s'; s.style.opacity=0; $('hearts').appendChild(s); setTimeout(()=>s.remove(),16000); },900);
+
+$('env').onclick=()=>{ if($('paper').classList.toggle('open')) toast('💌 শুধু তোমার জন্য লেখা'); };
+$('lbx').onclick=()=>$('lb').classList.remove('on');
+
+/* ---- Confetti ---- */
+function burst(x,y,n){ for(let i=0;i<n;i++){ const e=document.createElement('span'); e.className='conf'; e.textContent=HS[i%5]; e.style.left=x+'px'; e.style.top=y+'px'; e.style.fontSize=(16+Math.random()*18)+'px'; const a=Math.random()*6.283,r=90+Math.random()*190; e.style.setProperty('--x',Math.cos(a)*r+'px'); e.style.setProperty('--y',Math.sin(a)*r-60+'px'); e.style.setProperty('--r',(Math.random()*360-180)+'deg'); document.body.appendChild(e); setTimeout(()=>e.remove(),1900); } }
+
+/* ---- Do you love me ---- */
+const no=$('no');
+function dodge(e){ e.preventDefault(); const t0=Date.now(); if(t0-lastNo>700){ lastNo=t0; toast(NOMSG[ni++%NOMSG.length]); } const b=$('qbox').getBoundingClientRect(); no.style.position='absolute'; no.style.left=(Math.random()*(b.width-no.offsetWidth-20)+10)+'px'; no.style.top=(Math.random()*(b.height-no.offsetHeight-20)+10)+'px'; }
+['pointerenter','touchstart','click'].forEach(ev=>no.addEventListener(ev,dodge,{passive:false}));
+$('yes').onclick=e=>{ $('ask').style.display='none'; $('yesmsg').classList.add('on'); burst(e.clientX,e.clientY,40); toast('She said yes 💖'); };
+
+/* ---- Roses ---- */
+let roses=0,seeded=false;
+function plant(x,y,quiet){ const r=document.createElement('div'); r.className='rose'; r.textContent='🌹'; r.style.left=x+'px'; r.style.top=y+'px'; r.style.fontSize=(1.8+Math.random()*1.3)+'rem'; $('garden').appendChild(r); roses++; $('cnt').textContent=roses+' roses'; if(!quiet&&roses%3===0) toast(ROSEMSG[(roses/3-1)%ROSEMSG.length]); }
+function seedRoses(){ if(seeded)return; seeded=true; const w=$('garden').clientWidth; [.2,.5,.78].forEach((f,i)=>setTimeout(()=>plant(w*f,210+i%2*30,true),500+i*250)); }
+$('garden').addEventListener('click',e=>{ const b=$('garden').getBoundingClientRect(); plant(e.clientX-b.left,Math.max(60,e.clientY-b.top)); });
+$('clr').onclick=()=>{ $('garden').innerHTML=''; roses=0; $('cnt').textContent='0 roses'; };
+
+/* ---- Music ---- */
+let playing=false,ac,timer,synth=false,step=0; const NOTES=[523,659,784,659,587,740,880,740,523,659,784,1047,988,784,659,587];
+function tick(){ const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=NOTES[step++%16]; g.gain.setValueAtTime(0,ac.currentTime); g.gain.linearRampToValueAtTime(.12,ac.currentTime+.05); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.9); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+1); }
+function synthOn(){ ac=ac||new(window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume(); synth=true; clearInterval(timer); tick(); timer=setInterval(tick,520); }
+function ui(){ $('disc').classList.toggle('spin',playing); $('fab').classList.toggle('spin',playing); $('play').textContent=playing?'⏸ Pause':'▶ Play'; }
+function toggleM(){ if(playing){ $('aud').pause(); clearInterval(timer); playing=false; return ui(); } playing=true; ui(); if(synth)return synthOn(); $('aud').play().catch(synthOn); }
+$('play').onclick=toggleM; $('fab').onclick=toggleM;
+$('aud').addEventListener('error',()=>{ if(playing)synthOn(); });
+
+/* ---- Gift ---- */
+function openGift(){ if($('giftbox').classList.contains('open'))return; $('giftbox').classList.add('open'); $('gi').style.cssText='display:inline-block;transition:transform .6s '+'cubic-bezier(.34,1.56,.64,1)'+';transform:scale(1.25)'; $('gi').textContent='🎉'; $('gm').classList.add('show'); const b=$('gi').getBoundingClientRect(); burst(b.left+b.width/2,b.top+b.height/2,50); setTimeout(()=>$('gi').textContent='💖',900); }
+$('giftbox').onclick=openGift; $('giftbox').onkeydown=e=>{ if(e.key==='Enter')openGift(); };
+
+/* ---- Countdown ---- */
+function nextDate(){ const [,m,d]=String(DATA.anniversary).split('-').map(Number),n=new Date(); let t=new Date(n.getFullYear(),m-1,d); if(t.toDateString()!==n.toDateString()&&t<n)t=new Date(n.getFullYear()+1,m-1,d); return t; }
+function cd(){
+  const t=nextDate(),n=new Date(), sd=new Date(DATA.since), ok=DATA.since&&!isNaN(sd);
+  $('tw').style.display=ok?'':'none'; if(ok)$('td').textContent=Math.max(0,Math.floor((n-sd)/864e5));
+  if(isNaN(t))return;
+  if(t.toDateString()===n.toDateString()){ ['d','h','m','s'].forEach(i=>$(i).textContent='0'); $('cdnote').textContent='আজ আমাদের বিশেষ দিন! 🎉❤️'; return; }
+  const s=Math.floor((t-n)/1000);
+  $('d').textContent=Math.floor(s/86400); $('h').textContent=Math.floor(s%86400/3600); $('m').textContent=Math.floor(s%3600/60); $('s').textContent=s%60;
+  $('cdnote').textContent='প্রতিটা সেকেন্ড তোমার দিকে এগোচ্ছি ❤️';
+}
+setInterval(cd,1000);
+
+/* ---- Edit Mode (Footer-এর Edit বাটন বা টাইটেলে ৫ বার ট্যাপ) ---- */
+function askPin(){ $('apin').value=''; $('adm').classList.add('on'); $('apin').focus(); }
+function openSheet(){ buildEdit(); $('sheet').classList.add('on'); $('sbg').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeSheet(){ $('sheet').classList.remove('on'); $('sbg').classList.remove('on'); document.body.style.overflow=''; }
+$('editb').onclick=askPin; $('shx').onclick=closeSheet; $('sbg').onclick=closeSheet;
+let tap=0,tt; $('ttl').onclick=()=>{ tap++; clearTimeout(tt); tt=setTimeout(()=>tap=0,3000); if(tap>=5){ tap=0; askPin(); } };
+$('acx').onclick=()=>$('adm').classList.remove('on');
+$('aok').onclick=()=>{ if($('apin').value===String(DATA.adminPin)){ $('adm').classList.remove('on'); openSheet(); } else { toast('ভুল পিন'); } };
+function pick(cb){ const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.onchange=()=>{ const f=i.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas'); c.width=im.width*k; c.height=im.height*k; c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',.8)); }; im.src=r.result; }; r.readAsDataURL(f); }; i.click(); }
+let draft;
+function buildEdit(src){
+  const s=src||DATA;
+  draft=JSON.parse(JSON.stringify({name:s.name,from:s.from,avatar:s.avatar,passcode:s.passcode,hint:s.hint,anniversary:s.anniversary,since:s.since,question:s.question,gift:s.gift,letter:s.letter,memories:s.memories}));
+  const f=$('ef'); f.innerHTML='';
+  const grp=t=>{ const g=document.createElement('div'); g.className='glass grp'; g.innerHTML='<h3>'+t+'</h3>'; f.appendChild(g); return g; };
+  const fld=(g,k,l)=>{ const lb=document.createElement('label'); lb.textContent=l; const i=document.createElement('input'); i.className='in'; i.value=draft[k]; i.oninput=()=>draft[k]=i.value; g.appendChild(lb); g.appendChild(i); };
+  const g1=grp('সাধারণ'); [['name','তার নাম'],['from','তোমার নাম'],['passcode','পাসকোড (৪ সংখ্যা)'],['hint','পাসকোডের হিন্ট'],['anniversary','Anniversary (YYYY-MM-DD)'],['since','একসাথে থাকার শুরু (YYYY-MM-DD)'],['question','Love প্রশ্ন'],['gift','গিফটের মেসেজ']].forEach(a=>fld(g1,a[0],a[1]));
+  const pb=document.createElement('button'); pb.className='pill gh'; pb.textContent='📷 তার ছবি বদলাও'; pb.onclick=()=>pick(u=>{draft.avatar=u;toast('ছবি বসেছে, Save চাপো');}); g1.appendChild(pb);
+  const g2=grp('Love Letter (প্রতি লাইনে একটা প্যারাগ্রাফ)'); const ta=document.createElement('textarea'); ta.className='in'; ta.value=draft.letter.join('\n'); ta.oninput=()=>draft.letter=ta.value.split('\n').filter(Boolean); g2.appendChild(ta);
+  const g3=grp('Memory Gallery');
+  draft.memories.forEach((m,idx)=>{
+    const r=document.createElement('div'); r.className='mrow';
+    const th=document.createElement('div'); th.className='th'; if(m.img)bg(th,m.img); else th.textContent=m.e||'💖';
+    const mid=document.createElement('div'); const t=document.createElement('input'); t.className='in'; t.value=m.t; t.oninput=()=>m.t=t.value; const d=document.createElement('input'); d.className='in'; d.value=m.d; d.oninput=()=>m.d=d.value; const mg=document.createElement('textarea'); mg.className='in'; mg.style.minHeight='70px'; mg.placeholder='রোমান্টিক মেসেজ (ছবিতে ট্যাপ করলে দেখাবে)'; mg.value=m.msg||''; mg.oninput=()=>m.msg=mg.value; mid.appendChild(t); mid.appendChild(d); mid.appendChild(mg);
+    const bt=document.createElement('div'); const cam=document.createElement('button'); cam.className='sm'; cam.textContent='📷'; cam.onclick=()=>pick(u=>{m.img=u;bg(th,u);th.textContent='';}); const del=document.createElement('button'); del.className='sm'; del.textContent='🗑'; del.onclick=()=>{draft.memories.splice(idx,1);keepScroll();}; bt.appendChild(cam); bt.appendChild(del);
+    r.appendChild(th); r.appendChild(mid); r.appendChild(bt); g3.appendChild(r);
+  });
+  const add=document.createElement('button'); add.className='pill gh'; add.textContent='＋ নতুন স্মৃতি'; add.onclick=()=>{draft.memories.push({t:'নতুন স্মৃতি',d:'',e:'💖',img:'',msg:''});keepScroll();}; g3.appendChild(add);
+}
+function keepScroll(){ const y=$('sheet').scrollTop, d=draft; buildEdit(d); $('sheet').scrollTop=y; }
+$('sv').onclick=()=>{
+  if(!/^\d{4}$/.test(String(draft.passcode))){ toast('পাসকোড ৪টা সংখ্যা হতে হবে'); return; }
+  try{ localStorage.setItem(KEY,JSON.stringify(draft)); load(); render(); toast('Saved ✅'); closeSheet(); }catch(e){ toast('জায়গা শেষ — কম ছবি দাও'); }
+};
+$('rs').onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} load(); render(); buildEdit(); toast('Reset হয়েছে'); };
+
+render();
+console.log('%c❤ ONLY FOR YOU — by MD Imran Hussain','color:#ff2d78;font-size:14px');
+</script>
+</body>
+</html>
